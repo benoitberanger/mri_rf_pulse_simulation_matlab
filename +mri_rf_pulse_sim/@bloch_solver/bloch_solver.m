@@ -36,7 +36,7 @@ classdef bloch_solver < handle & matlab.mixin.CustomCompactDisplayProvider
             % do not define .rf_pulse -> let the user do it
             self.B0              = mri_rf_pulse_sim.ui_prop.scalar(parent=self, name='B0'             , value=3.00                               , unit='T'  );
             self.SpatialPosition = mri_rf_pulse_sim.ui_prop.range (parent=self, name='SpatialPosition', vect=linspace(-10,+10,11)*1e-3, scale=1e3, unit='mm' );
-            self.DeltaB0         = mri_rf_pulse_sim.ui_prop.range (parent=self, name='DelatB0'        , vect=linspace(-10,+10, 3)*1e-6, scale=1e6, unit='ppm');
+            self.DeltaB0         = mri_rf_pulse_sim.ui_prop.range (parent=self, name='DeltaB0'        , vect=linspace(-10,+10, 3)*1e-6, scale=1e6, unit='ppm');
             self.M0              = mri_rf_pulse_sim.ui_prop.vec3  (parent=self, name='M0'             , xyz=[0 0 1]'                                         );
             self.T1              = mri_rf_pulse_sim.ui_prop.scalar(parent=self, name='T1'             , value=+Inf                    , scale=1e3, unit='ms' );
             self.T2              = mri_rf_pulse_sim.ui_prop.scalar(parent=self, name='T2'             , value=+Inf                    , scale=1e3, unit='ms' );
@@ -47,7 +47,7 @@ classdef bloch_solver < handle & matlab.mixin.CustomCompactDisplayProvider
             if isfield(args, 'DeltaB0'        ), self.setDeltaB0        (args.DeltaB0        ); end
             if isfield(args, 'M0'             ), self.setM0             (args.M0             ); end
             if isfield(args, 'T1'             ), self.setT1             (args.T1             ); end
-            if isfield(args, 'T2'             ), self.setT2             (args.T1             ); end
+            if isfield(args, 'T2'             ), self.setT2             (args.T2             ); end
 
         end % fcn
 

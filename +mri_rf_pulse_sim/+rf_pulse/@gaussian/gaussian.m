@@ -65,7 +65,7 @@ classdef gaussian < mri_rf_pulse_sim.backend.rf_pulse.abstract
         end % fcn
 
         function txt = summary(self) % #abstract
-            txt = sprintf('[%s]  flip_angle=%s  frequency_offcet=%s  bandwidth=%gHz  spoiler_durationn=%s  spoiler_amplitude=%s',...
+            txt = sprintf('[%s]  flip_angle=%s  frequency_offcet=%s  bandwidth=%gHz  spoiler_duration=%s  spoiler_amplitude=%s',...
                 mfilename, self.flip_angle.repr, self.frequency_offcet.repr, self.bandwidth, self.spoiler_duration.repr, self.spoiler_amplitude.repr);
         end % fcn
 
